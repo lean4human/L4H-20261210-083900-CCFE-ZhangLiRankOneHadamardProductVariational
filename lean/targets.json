@@ -24,6 +24,30 @@
           "value": "该等式将连续优化的最小值精确归结为有限的置换矩阵极小值，并把秩一的酉矩阵结果扩展到任意酉不变范数下的一般可逆基变换，回应特征值扰动界中的问题。"
         }
       },
+      "review": {
+        "boundary_cases": "For G = 0 the objectives are zero. For n = 0, the matrix and permutation domains each have their unique empty object, and the empty determinant is one.",
+        "correspondence": {
+          "conclusion": "One permutation minimizes the norm among all permutations. Its squared value bounds the product below for all invertible W, and the product equals this value at the chosen permutation.",
+          "correspondence": "The Lean existential and its three conjuncts express the finite permutation minimum, the reverse product bound with factor one and its attainment at the same permutation. The norm’s nonnegativity permits squaring its minimization.",
+          "definitions": "The Hadamard product is entrywise, the norm is a real-valued complex matrix norm invariant under left and right unitary multiplication, and the superscript T denotes ordinary transpose.",
+          "hypotheses": "The dimension is any natural number, G is a complex square matrix of rank at most one and the norm is arbitrary among unitarily invariant norms. The lower bound ranges over W whose determinant is nonzero, expressed by IsUnit W.det.",
+          "reviewer": "site-review-JPaoqyPFJIBv9IVXV4MAhyRFoc7JRlATsoe8JmmxTU4",
+          "scope": "This registration specializes Problem 3 to rank at most one. Rank zero and size zero are trivial extensions. The factor-one assertion and attainment are the archive’s precise formulation of the reported gap.",
+          "source_statement": "Read arXiv:2609.25552v1 §1, Problem 3 and (1.2) on p. 2 together with the rank-one nonsingular gap in §5 on p. 8. The archived question selects the sharp factor-one equality and attainment."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof candidate imports the fixed TrureTuring result and instantiates its UINorm with the six matching fields of the local norm record.",
+        "domains": "Both matrix indices are Fin n, matrix entries and scalar multipliers are complex, the norm is real-valued, and a determinant which is a unit over the complex field describes the invertible domain.",
+        "evidence": {
+          "audit_sha256": "374fd0acddd4c7b4cff48ad0f795519c45195bfde0ab4306544ba4ef58c2ebda",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40c550f88ed9403f22df46883be24ae7066d248511c3a22411356ea0fc7a3297"
+        },
+        "nonvacuity": "The identity belongs to both minimization domains at all sizes. Matrix units give rank-one inputs at positive sizes, and the Frobenius norm gives a concrete admissible norm.",
+        "preparer": "site-publication-3b10fcf013ceee88a40e5476cceb8ea8de9dff69",
+        "reviewer": "site-review-JPaoqyPFJIBv9IVXV4MAhyRFoc7JRlATsoe8JmmxTU4",
+        "source_sha256": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88",
+        "target_digest": "b2c4ea54006a85e9a1bcb0963ea187d277a43e1055f3d96b79ba19b87ac4b186"
+      },
       "source": {
         "authors": [
           "Lei-Hong Zhang",
@@ -35,7 +59,7 @@
         "revision": "3b10fcf013ceee88a40e5476cceb8ea8de9dff69",
         "sha256": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2c4ea54006a85e9a1bcb0963ea187d277a43e1055f3d96b79ba19b87ac4b186"
     }
   }
