@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\in\\mathbb{N}$, let $G\\in\\mathbb{C}^{n\\times n}$ have rank at most one, and let $N$ be any unitarily invariant norm on the complex $n\\times n$ matrices. Write $\\mathcal{P}_n$ for the set of permutation matrices of order $n$ and $\\circ$ for the Hadamard (entrywise) product. Prove that",
+      "id": "matrix-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : Matrix (Fin n) (Fin n) ℂ), G.rank ≤ 1 → ∀ ν : ZhangLiRankOneNorm n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm is nonnegative, vanishes exactly on the zero matrix, satisfies the triangle inequality and complex absolute homogeneity, and obeys $N(UXV)=N(X)$ for all unitary matrices $U,V$ and all matrices $X$. Here $G^{\\mathsf T}$ denotes the ordinary transpose and $W^{-1}$ the matrix inverse. The paper normalizes its norms to agree with the spectral norm on rank-one matrices. Positive rescaling multiplies both sides of the identity by the same squared factor, so the target permits arbitrary normalization. Rank zero and the empty-size case $n=0$ are included.",
+      "id": "unitarily-invariant-norm",
+      "lean_fragment": "structure ZhangLiRankOneNorm (n : ℕ) where\n  N : Matrix (Fin n) (Fin n) ℂ → ℝ\n  nonneg : ∀ X, 0 ≤ N X\n  eq_zero_iff : ∀ X, N X = 0 ↔ X = 0\n  add_le : ∀ X Y, N (X + Y) ≤ N X + N Y\n  smul_eq : ∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X\n  unitary_invariant : ∀ U V X, U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n    V ∈ Matrix.unitaryGroup (Fin n) ℂ → N (U * X * V) = N X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\min_{W\\in\\mathrm{GL}_n(\\mathbb{C})} N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})=\\min_{P\\in\\mathcal{P}_n}N(P\\circ G)^2.$$\n\nThe minimum on the left must be attained. More precisely, there exists $P_*\\in\\mathcal{P}_n$ such that $N(P_*\\circ G)\\le N(P\\circ G)$ for every $P\\in\\mathcal{P}_n$, such that",
+      "id": "permutation-minimum",
+      "lean_fragment": "    ∃ σ : Equiv.Perm (Fin n),\n      (∀ τ : Equiv.Perm (Fin n),\n        ν.N ((σ.permMatrix ℂ) ⊙ G) ≤ ν.N ((τ.permMatrix ℂ) ⊙ G)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$N(P_*\\circ G)^2\\le N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})\\quad\\text{for all }W\\in\\mathrm{GL}_n(\\mathbb{C}),$$",
+      "id": "invertible-product-lower-bound",
+      "lean_fragment": "      (∀ W : Matrix (Fin n) (Fin n) ℂ, IsUnit W.det →\n        ν.N ((σ.permMatrix ℂ) ⊙ G) ^ 2 ≤ ν.N (W ⊙ G) * ν.N (W⁻¹ ⊙ Gᵀ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and such that equality holds at $W=P_*$.",
+      "id": "attainment",
+      "lean_fragment": "      ν.N ((σ.permMatrix ℂ) ⊙ G) * ν.N ((σ.permMatrix ℂ)⁻¹ ⊙ Gᵀ) =\n        ν.N ((σ.permMatrix ℂ) ⊙ G) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b10fcf013ceee88a40e5476cceb8ea8de9dff69",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the factor-one rank-at-most-one formulation. It asks one minimizing permutation to certify the product lower bound for every invertible matrix and to attain that bound.",
+      "credit": "Ren-Cang Li posed the general Problem 3 in 1998. Zhang and Li record the rank-one nonsingular gap through Romeo and Tilli’s Remark 3.1 and prove the Frobenius specialization for all positive sizes and ranks. The fixed TrureTuring result supplies the general-norm rank-at-most-one solution.",
+      "motivation": "Problem 3 compares a minimization over invertible complex matrices with a finite permutation minimum. Zhang and Li identify the rank-one nonsingular case as a gap after the rank-one unitary results of Romeo and Tilli.",
+      "statement": "Let $n\\in\\mathbb{N}$, let $G\\in\\mathbb{C}^{n\\times n}$ have rank at most one, and let $N$ be any unitarily invariant norm on the complex $n\\times n$ matrices. Write $\\mathcal{P}_n$ for the set of permutation matrices of order $n$ and $\\circ$ for the Hadamard (entrywise) product. Prove that\n\n$$\\min_{W\\in\\mathrm{GL}_n(\\mathbb{C})} N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})=\\min_{P\\in\\mathcal{P}_n}N(P\\circ G)^2.$$\n\nThe minimum on the left must be attained. More precisely, there exists $P_*\\in\\mathcal{P}_n$ such that $N(P_*\\circ G)\\le N(P\\circ G)$ for every $P\\in\\mathcal{P}_n$, such that\n\n$$N(P_*\\circ G)^2\\le N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})\\quad\\text{for all }W\\in\\mathrm{GL}_n(\\mathbb{C}),$$\n\nand such that equality holds at $W=P_*$.",
+      "title": "Rank-one Hadamard product variational problem (Zhang–Li, Problem 3)"
+    },
+    "zh": {
+      "contribution": "冻结命题将问题精确化为秩至多一时常数为一的等式。一个使置换范数最小的置换须为所有可逆矩阵提供乘积下界，并在自身处达到该下界。",
+      "credit": "Ren-Cang Li 于 1998 年提出一般问题 3。Zhang 与 Li 通过 Romeo 与 Tilli 的 Remark 3.1 记载秩一可逆情形的缺口，并证明 Frobenius 范数下任意正阶数和任意秩的结论。固定的 TrureTuring 声明给出秩至多一时适用于任意酉不变范数的解答。",
+      "motivation": "问题 3 比较复可逆矩阵上的范数乘积极小值与有限的置换矩阵极小值。Zhang 与 Li 在讨论 Romeo 与 Tilli 的秩一酉矩阵结果时，指出对应的秩一可逆情形仍待解决。",
+      "statement": "设 $n\\in\\mathbb{N}$，$G\\in\\mathbb{C}^{n\\times n}$ 的秩至多为一，$N$ 是复 $n\\times n$ 矩阵上的任意酉不变范数。记 $\\mathcal{P}_n$ 为 $n$ 阶置换矩阵的集合，$\\circ$ 为 Hadamard 积（逐项乘积）。证明\n\n$$\\min_{W\\in\\mathrm{GL}_n(\\mathbb{C})}N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})=\\min_{P\\in\\mathcal{P}_n}N(P\\circ G)^2.$$\n\n左侧的最小值须可达到。具体地，存在 $P_*\\in\\mathcal{P}_n$，对任意 $P\\in\\mathcal{P}_n$ 都有 $N(P_*\\circ G)\\le N(P\\circ G)$，并且\n\n$$N(P_*\\circ G)^2\\le N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})\\quad\\text{对所有 }W\\in\\mathrm{GL}_n(\\mathbb{C}),$$\n\n且在 $W=P_*$ 处取等号。",
+      "title": "Zhang–Li 问题 3 的秩一 Hadamard 积范数乘积极小值问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083900-CCFE-ZhangLiRankOneHadamardProductVariational",
+  "review_scope": {
+    "boundary_cases": "For G = 0 the objectives are zero. For n = 0, the matrix and permutation domains each have their unique empty object, and the empty determinant is one.",
+    "correspondence": {
+      "conclusion": "One permutation minimizes the norm among all permutations. Its squared value bounds the product below for all invertible W, and the product equals this value at the chosen permutation.",
+      "correspondence": "The Lean existential and its three conjuncts express the finite permutation minimum, the reverse product bound with factor one and its attainment at the same permutation. The norm’s nonnegativity permits squaring its minimization.",
+      "definitions": "The Hadamard product is entrywise, the norm is a real-valued complex matrix norm invariant under left and right unitary multiplication, and the superscript T denotes ordinary transpose.",
+      "hypotheses": "The dimension is any natural number, G is a complex square matrix of rank at most one and the norm is arbitrary among unitarily invariant norms. The lower bound ranges over W whose determinant is nonzero, expressed by IsUnit W.det.",
+      "reviewer": "site-review-JPaoqyPFJIBv9IVXV4MAhyRFoc7JRlATsoe8JmmxTU4",
+      "scope": "This registration specializes Problem 3 to rank at most one. Rank zero and size zero are trivial extensions. The factor-one assertion and attainment are the archive’s precise formulation of the reported gap.",
+      "source_statement": "Read arXiv:2609.25552v1 §1, Problem 3 and (1.2) on p. 2 together with the rank-one nonsingular gap in §5 on p. 8. The archived question selects the sharp factor-one equality and attainment."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proof candidate imports the fixed TrureTuring result and instantiates its UINorm with the six matching fields of the local norm record.",
+    "domains": "Both matrix indices are Fin n, matrix entries and scalar multipliers are complex, the norm is real-valued, and a determinant which is a unit over the complex field describes the invertible domain.",
+    "nonvacuity": "The identity belongs to both minimization domains at all sizes. Matrix units give rank-one inputs at positive sizes, and the Frobenius norm gives a concrete admissible norm.",
+    "preparer": "site-publication-3b10fcf013ceee88a40e5476cceb8ea8de9dff69",
+    "reviewer": "site-review-JPaoqyPFJIBv9IVXV4MAhyRFoc7JRlATsoe8JmmxTU4",
+    "source_sha256": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88",
+    "target_digest": "b2c4ea54006a85e9a1bcb0963ea187d277a43e1055f3d96b79ba19b87ac4b186"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei-Hong Zhang",
+      "Ren-Cang Li"
+    ],
+    "locator": "§5, p. 8, paragraph beginning “The results of Romeo and Tilli do not exclude the validity of Conjecture 1.1”, specifically the rank-one nonsingular version of Problem 3 (citing [23], Remark 3.1). Problem 3 and (1.2) are on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Ren-Cang Li formulated the general Problem 3 in Spectral variations and Hadamard products: Some problems (1998), as reported in §1 of Zhang–Li. Zhang–Li §5 attributes the unresolved rank-one nonsingular case to Romeo and Tilli [23], Remark 3.1 (2001), following their rank-one results for (1.1) and the unitary restriction (2.3) with factor one. This attribution is documented through the 2026 paper. Theorem 1.1 of Zhang–Li proves the Frobenius-norm case in all ranks. The cited TrureTuring result proves the full rank-at-most-one identity with factor one and attainment for every unitarily invariant norm.",
+    "revision": "3b10fcf013ceee88a40e5476cceb8ea8de9dff69",
+    "sha256": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88"
+  },
+  "source_digest": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88",
+  "sources": {
+    "README.md": {
+      "sha256": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix ComplexOrder\n\n/-- A unitarily invariant norm on complex square matrices. -/\nstructure ZhangLiRankOneNorm (n : ℕ) where\n  N : Matrix (Fin n) (Fin n) ℂ → ℝ\n  nonneg : ∀ X, 0 ≤ N X\n  eq_zero_iff : ∀ X, N X = 0 ↔ X = 0\n  add_le : ∀ X Y, N (X + Y) ≤ N X + N Y\n  smul_eq : ∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X\n  unitary_invariant : ∀ U V X, U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n    V ∈ Matrix.unitaryGroup (Fin n) ℂ → N (U * X * V) = N X\n\n/-- Problem 3 in the rank-at-most-one case, including attainment. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : Matrix (Fin n) (Fin n) ℂ), G.rank ≤ 1 → ∀ ν : ZhangLiRankOneNorm n,\n    ∃ σ : Equiv.Perm (Fin n),\n      (∀ τ : Equiv.Perm (Fin n),\n        ν.N ((σ.permMatrix ℂ) ⊙ G) ≤ ν.N ((τ.permMatrix ℂ) ⊙ G)) ∧\n      (∀ W : Matrix (Fin n) (Fin n) ℂ, IsUnit W.det →\n        ν.N ((σ.permMatrix ℂ) ⊙ G) ^ 2 ≤ ν.N (W ⊙ G) * ν.N (W⁻¹ ⊙ Gᵀ)) ∧\n      ν.N ((σ.permMatrix ℂ) ⊙ G) * ν.N ((σ.permMatrix ℂ)⁻¹ ⊙ Gᵀ) =\n        ν.N ((σ.permMatrix ℂ) ⊙ G) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "b2c4ea54006a85e9a1bcb0963ea187d277a43e1055f3d96b79ba19b87ac4b186"
+  },
+  "target_id": "proposition"
+}

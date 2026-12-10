@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank zero extends the paper’s rank-one discussion to the zero matrix. Fin 0 gives an empty matrix space with one permutation.",
+      "clause": "matrix-domain",
+      "conclusion": "Every admissible triple of dimension, input matrix and norm receives a permutation satisfying each of the three subsequent obligations.",
+      "definitions": "Fin n indexes both dimensions. Matrix.rank over the complex field and the entrywise matrix product agree with the paper’s rank and Hadamard conventions.",
+      "dependencies": "The domain uses natural numbers, Fin-indexed matrices and the standard complex matrix rank from the frozen Mathlib import.",
+      "hypotheses": "The sole condition on G is rank at most one. No support, entry, symmetry, diagonal, or real-valued restriction is imposed.",
+      "nonvacuity": "For positive dimension a matrix unit has rank one, and the Frobenius norm is an example of an admissible norm.",
+      "quantifiers": "The outer binders range over every natural n, every complex square G indexed by Fin n, and every norm on that fixed matrix space.",
+      "scope_and_credit": "Zhang and Li §1 defines the matrices and product, and §5 records the rank-one gap through Romeo and Tilli. The archive explicitly includes the trivial rank-zero and empty-size extensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definiteness gives N(0) = 0, including for the unique empty matrix. For positive dimension the norm on any rank-one matrix is its spectral norm times the positive norm of a matrix unit.",
+      "clause": "unitarily-invariant-norm",
+      "conclusion": "The unitary invariance field gives N(U X V) = N(X). Rescaling a norm by a positive factor scales both displayed objectives by its square.",
+      "definitions": "The record is real-valued with nonnegativity, zero characterization, the triangle inequality, absolute complex homogeneity and two-sided unitary invariance.",
+      "dependencies": "Mathlib supplies complex absolute value and Matrix.unitaryGroup. The norm fields are the same as those in the fixed TrureTuring UINorm record.",
+      "hypotheses": "Both U and V must belong to the unitary group. X is arbitrary, and the target uses the norm without a normalization assumption.",
+      "nonvacuity": "The Frobenius and spectral norms satisfy the displayed axioms. On the zero-dimensional space the zero function satisfies definiteness because the only matrix is zero.",
+      "quantifiers": "For each n the target quantifies over every such norm. Its axioms quantify over all same-size matrices and complex scalars.",
+      "scope_and_credit": "Zhang and Li §1 normalizes on rank-one matrices. The frozen README explicitly removes that normalization by homogeneity, and the cited TrureTuring result uses the same scale-free norm data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite permutation domain has an identity for every n, including n = 0. Ties are allowed because the comparison is weak.",
+      "clause": "permutation-minimum",
+      "conclusion": "The norm at the chosen permutation is at most its value at every other permutation. Nonnegativity then gives minimality for the squared norm as well.",
+      "definitions": "Equiv.Perm enumerates the permutations of the matrix index type, and permMatrix maps each to its complex permutation matrix.",
+      "dependencies": "The fragment uses Equiv.Perm, Matrix.permMatrix and the same norm and Hadamard product as the main identity.",
+      "hypotheses": "This comparison inherits the matrix rank and norm assumptions. The comparison set contains all permutations, with no further predicate.",
+      "nonvacuity": "The identity permutation is a concrete comparison candidate. An attained minimizer exists for the right-hand side on this finite nonempty set.",
+      "quantifiers": "A single permutation sigma is chosen after fixing n, G and the norm, and is compared with every permutation tau of Fin n.",
+      "scope_and_credit": "Problem 3 uses the minimum of the squared permutation norm. The archive and frozen target express that side through one norm-minimizing witness, relying on nonnegativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is weak and permits vanishing products and ties. For G = 0, including the empty case, both sides are zero.",
+      "clause": "invertible-product-lower-bound",
+      "conclusion": "The squared permutation minimum is a lower bound on the product of the two norms, with factor one and the inequality in the direction of (1.2).",
+      "definitions": "IsUnit W.det is nonsingularity over the complex field. W⁻¹ is the matrix inverse on that domain, and Gᵀ is the ordinary transpose.",
+      "dependencies": "The formula uses the Mathlib determinant, matrix inverse, ordinary transpose and entrywise Hadamard product on complex square matrices.",
+      "hypotheses": "The condition on W is invertibility. The conditions on G and the norm are inherited from the outer binders.",
+      "nonvacuity": "The identity matrix has unit determinant in every dimension. Each permutation matrix is invertible and is also included among the tested matrices.",
+      "quantifiers": "The same selected permutation works simultaneously for every complex square W of the fixed size whose determinant is a unit.",
+      "scope_and_credit": "The paper’s §5 identifies the rank-one nonsingular gap and its rank-one unitary precedent. The archive selects factor one here, and the fixed TrureTuring declaration proves this clause for arbitrary permitted norms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality includes the zero matrix, empty dimension and tied minimizers. An existential witness suffices in all these cases.",
+      "clause": "attainment",
+      "conclusion": "At W equal to the chosen permutation the product equals the squared permutation norm. The preceding bound then makes the left-hand infimum an attained minimum.",
+      "definitions": "The factor at the witness uses the inverse of its permutation matrix and the ordinary transpose of G, as in the universal lower bound.",
+      "dependencies": "This clause uses the same norm and matrix operations. The pinned theorem supplies the equality at the witness together with the two inequalities.",
+      "hypotheses": "The witness is a permutation matrix and therefore invertible, so substituting it gives an eligible W in the left-hand minimization.",
+      "nonvacuity": "The selected permutation is a concrete admissible point of the invertible-matrix domain, so the equality concerns both objectives at a valid input.",
+      "quantifiers": "Equality is asserted at the same existentially selected permutation sigma, after comparison against every permutation and every invertible W.",
+      "scope_and_credit": "Zhang and Li §4 proves attainment for the Frobenius case in every positive dimension. The archive asks for attainment for every norm in rank at most one, as provided by the cited TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "40c550f88ed9403f22df46883be24ae7066d248511c3a22411356ea0fc7a3297",
+  "repository": "lean4human/L4H-20261210-083900-CCFE-ZhangLiRankOneHadamardProductVariational",
+  "reviewer_operation": "site-review-JPaoqyPFJIBv9IVXV4MAhyRFoc7JRlATsoe8JmmxTU4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s dimension, complex domain, rank bound, norm axioms and matrix operations are anchored to the frozen Lean binders and norm record. The selected permutation, its comparison with every permutation, the product bound for every invertible W and equality at that same permutation account for both minima and attainment. Zhang and Li §1 and §5 motivate the rank-one specialization, while the archive gives the exact factor-one form, the plain transpose and the trivial extensions to rank zero and size zero. The source provenance and the fixed general-norm solution are credited separately.",
+  "source_digest": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88",
+  "target_id": "proposition"
+}
