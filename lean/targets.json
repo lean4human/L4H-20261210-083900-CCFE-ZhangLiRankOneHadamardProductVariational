@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083900-CCFE-ZhangLiRankOneHadamardProductVariational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\in\\mathbb{N}$, let $G\\in\\mathbb{C}^{n\\times n}$ have rank at most one, and let $N$ be any unitarily invariant norm on the complex $n\\times n$ matrices. Write $\\mathcal{P}_n$ for the set of permutation matrices of order $n$ and $\\circ$ for the Hadamard (entrywise) product. Prove that\n\n$$\\min_{W\\in\\mathrm{GL}_n(\\mathbb{C})} N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})=\\min_{P\\in\\mathcal{P}_n}N(P\\circ G)^2.$$\n\nThe minimum on the left must be attained. More precisely, there exists $P_*\\in\\mathcal{P}_n$ such that $N(P_*\\circ G)\\le N(P\\circ G)$ for every $P\\in\\mathcal{P}_n$, such that\n\n$$N(P_*\\circ G)^2\\le N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})\\quad\\text{for all }W\\in\\mathrm{GL}_n(\\mathbb{C}),$$\n\nand such that equality holds at $W=P_*$.",
+          "title": "Rank-one Hadamard product variational problem (Zhang–Li, Problem 3)",
+          "value": "The equality determines the continuous minimum exactly by a finite permutation minimum. It extends the unitary rank-one result to general invertible changes of basis for every unitarily invariant norm, as motivated by eigenvalue perturbation bounds."
+        },
+        "zh": {
+          "statement": "设 $n\\in\\mathbb{N}$，$G\\in\\mathbb{C}^{n\\times n}$ 的秩至多为一，$N$ 是复 $n\\times n$ 矩阵上的任意酉不变范数。记 $\\mathcal{P}_n$ 为 $n$ 阶置换矩阵的集合，$\\circ$ 为 Hadamard 积（逐项乘积）。证明\n\n$$\\min_{W\\in\\mathrm{GL}_n(\\mathbb{C})}N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})=\\min_{P\\in\\mathcal{P}_n}N(P\\circ G)^2.$$\n\n左侧的最小值须可达到。具体地，存在 $P_*\\in\\mathcal{P}_n$，对任意 $P\\in\\mathcal{P}_n$ 都有 $N(P_*\\circ G)\\le N(P\\circ G)$，并且\n\n$$N(P_*\\circ G)^2\\le N(W\\circ G)N(W^{-1}\\circ G^{\\mathsf T})\\quad\\text{对所有 }W\\in\\mathrm{GL}_n(\\mathbb{C}),$$\n\n且在 $W=P_*$ 处取等号。",
+          "title": "Zhang–Li 问题 3 的秩一 Hadamard 积范数乘积极小值问题",
+          "value": "该等式将连续优化的最小值精确归结为有限的置换矩阵极小值，并把秩一的酉矩阵结果扩展到任意酉不变范数下的一般可逆基变换，回应特征值扰动界中的问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lei-Hong Zhang",
+          "Ren-Cang Li"
+        ],
+        "locator": "§5, p. 8, paragraph beginning “The results of Romeo and Tilli do not exclude the validity of Conjecture 1.1”, specifically the rank-one nonsingular version of Problem 3 (citing [23], Remark 3.1). Problem 3 and (1.2) are on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Ren-Cang Li formulated the general Problem 3 in Spectral variations and Hadamard products: Some problems (1998), as reported in §1 of Zhang–Li. Zhang–Li §5 attributes the unresolved rank-one nonsingular case to Romeo and Tilli [23], Remark 3.1 (2001), following their rank-one results for (1.1) and the unitary restriction (2.3) with factor one. This attribution is documented through the 2026 paper. Theorem 1.1 of Zhang–Li proves the Frobenius-norm case in all ranks. The cited TrureTuring result proves the full rank-at-most-one identity with factor one and attainment for every unitarily invariant norm.",
+        "revision": "3b10fcf013ceee88a40e5476cceb8ea8de9dff69",
+        "sha256": "298aed80bc9e7aab05fa61249bc8bff4920ea13f8e40951ecbaa8d4a9f15cf88"
+      },
+      "state": "preparing",
+      "target_digest": "b2c4ea54006a85e9a1bcb0963ea187d277a43e1055f3d96b79ba19b87ac4b186"
+    }
+  }
 }
